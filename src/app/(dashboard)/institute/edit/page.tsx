@@ -16,11 +16,9 @@ import {
 } from '@/components/ui/select'
 import { Spinner } from '@/components/shared/spinner'
 import { INDIAN_CITIES, ORGANIZATION_TYPES } from '@/lib/validations/institute'
-import { getInstituteProfile, updateInstituteProfile } from '@/app/actions/institute'
 import { toast } from 'sonner'
 import { ArrowLeft, Save } from 'lucide-react'
 import Link from 'next/link'
-import { useSession } from 'next-auth/react'
 import type { InstituteRegistrationInput } from '@/lib/validations/institute'
 
 type ProfileData = {
@@ -34,7 +32,6 @@ type ProfileData = {
 
 export default function InstituteEditProfilePage() {
   const router = useRouter()
-  const { data: session } = useSession()
   const [isPending, startTransition] = useTransition()
   const [isLoading, setIsLoading] = useState(true)
   const [profile, setProfile] = useState<ProfileData>({
@@ -48,10 +45,9 @@ export default function InstituteEditProfilePage() {
 
   useEffect(() => {
     const fetchProfile = async () => {
-      if (!session?.user?.id) return
-
       try {
-        const result = await getInstituteProfile(session.user.id)
+        const response = await fetch('/api/institute/profile')
+        const result = await response.json()
 
         if (result.success && result.data) {
           setProfile({
@@ -70,10 +66,8 @@ export default function InstituteEditProfilePage() {
       }
     }
     
-    if (session?.user?.id) {
-      fetchProfile()
-    }
-  }, [session?.user?.id])
+    fetchProfile()
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -85,8 +79,12 @@ export default function InstituteEditProfilePage() {
 
     startTransition(async () => {
       try {
-        // Type assertion is safe because we validated all fields above
-        const result = await updateInstituteProfile(profile as InstituteRegistrationInput)
+        const response = await fetch('/api/institute/profile', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile),
+        })
+        const result = await response.json()
 
         if (result.success) {
           toast.success('Profile updated successfully')

@@ -1,28 +1,49 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.145 0 0);
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.145 0 0);
-  --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.145 0 0);
-  --color-primary: oklch(0.4 0.15 260);
-  --color-primary-foreground: oklch(0.985 0 0);
-  --color-secondary: oklch(0.97 0 0);
-  --color-secondary-foreground: oklch(0.205 0 0);
-  --color-muted: oklch(0.97 0 0);
-  --color-muted-foreground: oklch(0.556 0 0);
-  --color-accent: oklch(0.97 0 0);
-  --color-accent-foreground: oklch(0.205 0 0);
-  --color-destructive: oklch(0.577 0.245 27.325);
-  --color-destructive-foreground: oklch(0.577 0.245 27.325);
-  --color-border: oklch(0.922 0 0);
-  --color-input: oklch(0.922 0 0);
-  --color-ring: oklch(0.4 0.15 260);
-  --radius: 0.625rem;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Sahabhag Design System Colors */
+  /* Primary: Earth Green - Growth, stability, life */
+  --color-primary: #2F6B4F;
+  --color-primary-foreground: #FFFFFF;
+  
+  /* Background System */
+  --color-background: #FBFAF8;
+  --color-foreground: #2A2A2A;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2A2A2A;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2A2A2A;
+  
+  /* Secondary: Clay Beige - Human ground, humility */
+  --color-secondary: #EFE6D8;
+  --color-secondary-foreground: #2A2A2A;
+  
+  /* Muted & Section backgrounds */
+  --color-muted: #F2F1ED;
+  --color-muted-foreground: #777777;
+  
+  /* Accent: Sunrise Amber - Energy, optimism, warmth */
+  --color-accent: #F4A261;
+  --color-accent-foreground: #2A2A2A;
+  
+  /* Status Colors */
+  --color-destructive: #B23A3A;
+  --color-destructive-foreground: #FFFFFF;
+  --color-success: #3A7D44;
+  --color-warning: #C97C2D;
+  --color-info: #3A6EA5;
+  
+  /* Borders & Inputs */
+  --color-border: #D6D3CC;
+  --color-input: #D6D3CC;
+  --color-ring: #2F6B4F;
+  
+  /* Soft organic rounding */
+  --radius: 1rem;
+  
+  /* Typography */
+  --font-sans: var(--font-sans), 'Source Sans 3', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Merriweather', Georgia, serif;
 }
 
 @layer base {
@@ -32,10 +53,34 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    color: #555555;
+  }
+
+  /* Headings use serif font */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #2A2A2A;
+    line-height: 1.3;
+  }
+
+  /* Links */
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  /* Blockquotes for volunteer/student voices */
+  blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: #444444;
   }
 }
 
-/* Custom animations */
+/* Custom animations - Slow, dignified motion */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -48,7 +93,7 @@
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -56,10 +101,133 @@
   }
 }
 
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.5s ease-out;
 }
 
 .animate-slide-up {
-  animation: slideUp 0.4s ease-out;
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* Smooth hover transitions for interactive elements */
+.hover-lift {
+  @apply transition-all duration-300 ease-out;
+}
+
+.hover-lift:hover {
+  @apply -translate-y-0.5 shadow-lg;
+}
+
+/* Better focus states */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+}
+
+/* Gradient text for headings */
+.gradient-text {
+  @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+}
+
+/* Badge styles per design system */
+.badge-open {
+  background-color: #E6F2EC;
+  color: #2F6B4F;
+}
+
+.badge-assigned {
+  background-color: #FFF3E6;
+  color: #C97C2D;
+}
+
+.badge-completed {
+  background-color: #EDE9F5;
+  color: #5A3E8C;
+}
+
+.badge-cancelled {
+  background-color: #FBEAEA;
+  color: #B23A3A;
+}
+
+/* Card shadow per design system */
+.card-shadow {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* CTA button with accent color */
+.btn-cta {
+  background-color: #F4A261;
+  color: #2A2A2A;
+}
+
+.btn-cta:hover {
+  background-color: #E8934F;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2F1ED;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3CC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5C2BB;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(47, 107, 79, 0.2);
+  color: #2A2A2A;
+}
+
+/* Table styles per design system */
+.table-humanized thead {
+  background-color: #F2F1ED;
+}
+
+.table-humanized tbody tr:hover {
+  background-color: #EFE6D8;
+}
+
+/* Form focus states */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #2F6B4F;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(47, 107, 79, 0.2);
 }
