@@ -99,7 +99,14 @@ export function SiteFooter() {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Sahabhag. All rights reserved.</p>
             <span className="hidden sm:inline">•</span>
-            <p>Developed by AISSMS IOIT ACM Student Chapter</p>
+            <a
+              href="https://ioit.acm.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground transition-colors"
+            >
+              Developed by AISSMS IOIT ACM Student Chapter
+            </a>
           </div>
           <div className="flex items-center gap-6">
             {footerLinks.legal.map((link) => (
